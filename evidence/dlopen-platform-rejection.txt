@@ -1,0 +1,17 @@
+DETACHED application-requested None
+Traceback (most recent call last):
+  File "/Volumes/ssd/不常用/iPhone镜像事件分析/attach-observe.py", line 34, in <module>
+    print(json.dumps(script.exports_sync.probe(str(library))), flush=True)
+                     ~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^
+  File "/Users/jeffery/ios/frida-ios-dump/venv/lib/python3.13/site-packages/frida/core.py", line 180, in method
+    return script._rpc_request(request, data, **kwargs)
+           ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/jeffery/ios/frida-ios-dump/venv/lib/python3.13/site-packages/frida/core.py", line 86, in wrapper
+    return f(*args, **kwargs)
+  File "/Users/jeffery/ios/frida-ios-dump/venv/lib/python3.13/site-packages/frida/core.py", line 497, in _rpc_request
+    raise result.error
+frida.core.RPCException: Error: dlopen(/Users/jeffery/Library/Containers/com.apple.ScreenContinuity/Data/Library/Application Support/TouchBridge/TouchBridge-arm64e.dylib, 0x0001): tried: '/Users/jeffery/Library/Containers/com.apple.ScreenContinuity/Data/Library/Application Support/TouchBridge/TouchBridge-arm64e.dylib' (code signature in <599BA8D1-1073-3253-B4EE-4F67C08504C3> '/Users/jeffery/Library/Containers/com.apple.ScreenContinuity/Data/Library/Application Support/TouchBridge/TouchBridge-arm64e.dylib' not valid for use in process: mapping process is a platform binary, but mapped file is not), '/System/Volumes/Preboot/Cryptexes/OS/Users/jeffery/Library/Containers/com.apple.ScreenContinuity/Data/Library/Application Support/TouchBridge/TouchBridge-arm64e.dylib' (no such file), '/Users/jeffery/Library/Containers/com.apple.ScreenContinuity/Data/Library/Application Support/TouchBridge/TouchBridge-arm64e.dylib' (code signature in <599BA8D1-1073-3253-B4EE-4F67C08504C3> '/Users/jeffery/Library/Containers/com.apple.ScreenContinuity/Data/Library/Application Support/TouchBridge/TouchBridge-arm64e.dylib' not valid for use in process: mapping process is a platform binary, but mapped file is not)
+    at probe (/script1.js:4)
+    at call (native)
+    at handleRpcMessage (/frida/runtime/message-dispatcher.js:39)
+    at handleMessage (/frida/runtime/message-dispatcher.js:25)

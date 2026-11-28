@@ -1,0 +1,21 @@
+=== Read-only preflight ===
+System Integrity Protection status: disabled.
+ProductName:		macOS
+ProductVersion:		27.2
+BuildVersion:		26B123
+Executable=/System/Applications/iPhone Mirroring.app/Contents/MacOS/iPhone Mirroring
+Identifier=com.apple.ScreenContinuity
+Format=app bundle with Mach-O universal (arm64e arm64e.x1)
+CodeDirectory v=20400 size=659 flags=0x2000(library-validation) hashes=10+7 location=embedded
+Platform identifier=27
+Signature size=4202
+Signed Time=Oct 13, 2026 at 11:49:33 AM
+Info.plist entries=24
+TeamIdentifier=not set
+Sealed Resources version=2 rules=2 files=0
+Internal requirements count=1 size=76
+UUID: 11DDBF8A-B334-3B6A-ADD3-CE786B6FA4A9 (arm64e) /System/Applications/iPhone Mirroring.app/Contents/Frameworks/ScreenContinuityUI.framework/Versions/A/ScreenContinuityUI
+UUID: 358BAED2-4DD4-3819-A955-53AD0D46C3BE (arm64e.x1) /System/Applications/iPhone Mirroring.app/Contents/Frameworks/ScreenContinuityUI.framework/Versions/A/ScreenContinuityUI
+/Volumes/ssd/不常用/iPhone镜像事件分析/TouchBridge-arm64e.dylib: Mach-O 64-bit dynamically linked shared library arm64e
+Legacy adapter processes (none expected):
+Library validation may still reject loading even when SIP is disabled.

@@ -1,0 +1,8 @@
+stub 0x2b80bee70: b01146b1 91234231 f9400230 d71f0a11
+  target IOHIDEventCreateRelativePointerEvent in /System/Library/Frameworks/IOKit.framework/Versions/A/IOKit
+stub 0x2b80beea0: b01146b1 9123a231 f9400230 d71f0a11
+  target IOHIDEventCreateScrollEvent in /System/Library/Frameworks/IOKit.framework/Versions/A/IOKit
+stub 0x2b80bee40: b01146b1 9122c231 f9400230 d71f0a11
+  target IOHIDEventCreateDigitizerEvent in /System/Library/Frameworks/IOKit.framework/Versions/A/IOKit
+stub 0x2b80bee50: b01146b1 9122e231 f9400230 d71f0a11
+  target IOHIDEventCreateDigitizerFingerEvent in /System/Library/Frameworks/IOKit.framework/Versions/A/IOKit

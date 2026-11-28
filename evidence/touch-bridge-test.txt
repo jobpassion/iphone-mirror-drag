@@ -1,0 +1,1 @@
+PASS: interposed pointer call -> hand/finger; stable identity; down/move/up/cancel; coordinates; hover; wheel; invalid-coordinate fallback

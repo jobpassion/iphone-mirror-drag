@@ -1,0 +1,6 @@
+PASS: interposed pointer call -> hand/finger; stable identity; down/move/up/cancel; coordinates; hover; wheel; invalid-coordinate fallback
+TouchBridge: loaded pid=43806 ready=1 conversion=0
+TouchBridge: pointer thread=73174169 time=100 xy=0.250000,0.500000 buttons=1 old=0
+TouchBridge: pointer thread=73174169 time=101 xy=0.250000,0.500000 buttons=1 old=1
+TouchBridge: pointer thread=73174169 time=102 xy=0.250000,0.500000 buttons=0 old=1
+PASS: observation preserves pointer down/move/up and wheel

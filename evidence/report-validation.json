@@ -1,0 +1,516 @@
+{
+  "descriptorLength": 481,
+  "reportID": 9,
+  "payloadBits": 456,
+  "expectedBytesWithID": 58,
+  "reportsChecked": 150,
+  "violations": [],
+  "samples": [
+    {
+      "report": 0,
+      "headerAndFirstContact": [
+        {
+          "page": 13,
+          "size": 8,
+          "count": 1,
+          "id": 9,
+          "minimum": 0,
+          "maximum": 5,
+          "usage": 84,
+          "offset": 0,
+          "flags": 2,
+          "value": 1
+        },
+        {
+          "page": 13,
+          "size": 8,
+          "count": 1,
+          "id": 9,
+          "minimum": 0,
+          "maximum": 5,
+          "usage": 85,
+          "offset": 8,
+          "flags": 2,
+          "value": 5
+        },
+        {
+          "page": 13,
+          "size": 5,
+          "count": 1,
+          "id": 9,
+          "minimum": 0,
+          "maximum": 4,
+          "usage": 81,
+          "offset": 16,
+          "flags": 2,
+          "value": 1
+        },
+        {
+          "page": 65306,
+          "size": 1,
+          "count": 1,
+          "id": 9,
+          "minimum": 0,
+          "maximum": 4,
+          "usage": 57586,
+          "offset": 21,
+          "flags": 2,
+          "value": 0
+        },
+        {
+          "page": 13,
+          "size": 1,
+          "count": 2,
+          "id": 9,
+          "minimum": 0,
+          "maximum": 1,
+          "usage": 51,
+          "offset": 22,
+          "flags": 2,
+          "value": 1
+        },
+        {
+          "page": 13,
+          "size": 1,
+          "count": 2,
+          "id": 9,
+          "minimum": 0,
+          "maximum": 1,
+          "usage": 50,
+          "offset": 23,
+          "flags": 2,
+          "value": 1
+        },
+        {
+          "page": 1,
+          "size": 16,
+          "count": 2,
+          "id": 9,
+          "minimum": 0,
+          "maximum": 65535,
+          "usage": 48,
+          "offset": 24,
+          "flags": 2,
+          "value": 34751
+        },
+        {
+          "page": 1,
+          "size": 16,
+          "count": 2,
+          "id": 9,
+          "minimum": 0,
+          "maximum": 65535,
+          "usage": 49,
+          "offset": 40,
+          "flags": 2,
+          "value": 44475
+        }
+      ]
+    },
+    {
+      "report": 1,
+      "headerAndFirstContact": [
+        {
+          "page": 13,
+          "size": 8,
+          "count": 1,
+          "id": 9,
+          "minimum": 0,
+          "maximum": 5,
+          "usage": 84,
+          "offset": 0,
+          "flags": 2,
+          "value": 1
+        },
+        {
+          "page": 13,
+          "size": 8,
+          "count": 1,
+          "id": 9,
+          "minimum": 0,
+          "maximum": 5,
+          "usage": 85,
+          "offset": 8,
+          "flags": 2,
+          "value": 5
+        },
+        {
+          "page": 13,
+          "size": 5,
+          "count": 1,
+          "id": 9,
+          "minimum": 0,
+          "maximum": 4,
+          "usage": 81,
+          "offset": 16,
+          "flags": 2,
+          "value": 1
+        },
+        {
+          "page": 65306,
+          "size": 1,
+          "count": 1,
+          "id": 9,
+          "minimum": 0,
+          "maximum": 4,
+          "usage": 57586,
+          "offset": 21,
+          "flags": 2,
+          "value": 0
+        },
+        {
+          "page": 13,
+          "size": 1,
+          "count": 2,
+          "id": 9,
+          "minimum": 0,
+          "maximum": 1,
+          "usage": 51,
+          "offset": 22,
+          "flags": 2,
+          "value": 1
+        },
+        {
+          "page": 13,
+          "size": 1,
+          "count": 2,
+          "id": 9,
+          "minimum": 0,
+          "maximum": 1,
+          "usage": 50,
+          "offset": 23,
+          "flags": 2,
+          "value": 1
+        },
+        {
+          "page": 1,
+          "size": 16,
+          "count": 2,
+          "id": 9,
+          "minimum": 0,
+          "maximum": 65535,
+          "usage": 48,
+          "offset": 24,
+          "flags": 2,
+          "value": 34751
+        },
+        {
+          "page": 1,
+          "size": 16,
+          "count": 2,
+          "id": 9,
+          "minimum": 0,
+          "maximum": 65535,
+          "usage": 49,
+          "offset": 40,
+          "flags": 2,
+          "value": 32887
+        }
+      ]
+    },
+    {
+      "report": 2,
+      "headerAndFirstContact": [
+        {
+          "page": 13,
+          "size": 8,
+          "count": 1,
+          "id": 9,
+          "minimum": 0,
+          "maximum": 5,
+          "usage": 84,
+          "offset": 0,
+          "flags": 2,
+          "value": 1
+        },
+        {
+          "page": 13,
+          "size": 8,
+          "count": 1,
+          "id": 9,
+          "minimum": 0,
+          "maximum": 5,
+          "usage": 85,
+          "offset": 8,
+          "flags": 2,
+          "value": 5
+        },
+        {
+          "page": 13,
+          "size": 5,
+          "count": 1,
+          "id": 9,
+          "minimum": 0,
+          "maximum": 4,
+          "usage": 81,
+          "offset": 16,
+          "flags": 2,
+          "value": 1
+        },
+        {
+          "page": 65306,
+          "size": 1,
+          "count": 1,
+          "id": 9,
+          "minimum": 0,
+          "maximum": 4,
+          "usage": 57586,
+          "offset": 21,
+          "flags": 2,
+          "value": 0
+        },
+        {
+          "page": 13,
+          "size": 1,
+          "count": 2,
+          "id": 9,
+          "minimum": 0,
+          "maximum": 1,
+          "usage": 51,
+          "offset": 22,
+          "flags": 2,
+          "value": 0
+        },
+        {
+          "page": 13,
+          "size": 1,
+          "count": 2,
+          "id": 9,
+          "minimum": 0,
+          "maximum": 1,
+          "usage": 50,
+          "offset": 23,
+          "flags": 2,
+          "value": 0
+        },
+        {
+          "page": 1,
+          "size": 16,
+          "count": 2,
+          "id": 9,
+          "minimum": 0,
+          "maximum": 65535,
+          "usage": 48,
+          "offset": 24,
+          "flags": 2,
+          "value": 34751
+        },
+        {
+          "page": 1,
+          "size": 16,
+          "count": 2,
+          "id": 9,
+          "minimum": 0,
+          "maximum": 65535,
+          "usage": 49,
+          "offset": 40,
+          "flags": 2,
+          "value": 32887
+        }
+      ]
+    },
+    {
+      "report": 3,
+      "headerAndFirstContact": [
+        {
+          "page": 13,
+          "size": 8,
+          "count": 1,
+          "id": 9,
+          "minimum": 0,
+          "maximum": 5,
+          "usage": 84,
+          "offset": 0,
+          "flags": 2,
+          "value": 1
+        },
+        {
+          "page": 13,
+          "size": 8,
+          "count": 1,
+          "id": 9,
+          "minimum": 0,
+          "maximum": 5,
+          "usage": 85,
+          "offset": 8,
+          "flags": 2,
+          "value": 5
+        },
+        {
+          "page": 13,
+          "size": 5,
+          "count": 1,
+          "id": 9,
+          "minimum": 0,
+          "maximum": 4,
+          "usage": 81,
+          "offset": 16,
+          "flags": 2,
+          "value": 1
+        },
+        {
+          "page": 65306,
+          "size": 1,
+          "count": 1,
+          "id": 9,
+          "minimum": 0,
+          "maximum": 4,
+          "usage": 57586,
+          "offset": 21,
+          "flags": 2,
+          "value": 0
+        },
+        {
+          "page": 13,
+          "size": 1,
+          "count": 2,
+          "id": 9,
+          "minimum": 0,
+          "maximum": 1,
+          "usage": 51,
+          "offset": 22,
+          "flags": 2,
+          "value": 1
+        },
+        {
+          "page": 13,
+          "size": 1,
+          "count": 2,
+          "id": 9,
+          "minimum": 0,
+          "maximum": 1,
+          "usage": 50,
+          "offset": 23,
+          "flags": 2,
+          "value": 1
+        },
+        {
+          "page": 1,
+          "size": 16,
+          "count": 2,
+          "id": 9,
+          "minimum": 0,
+          "maximum": 65535,
+          "usage": 48,
+          "offset": 24,
+          "flags": 2,
+          "value": 51877
+        },
+        {
+          "page": 1,
+          "size": 16,
+          "count": 2,
+          "id": 9,
+          "minimum": 0,
+          "maximum": 65535,
+          "usage": 49,
+          "offset": 40,
+          "flags": 2,
+          "value": 45263
+        }
+      ]
+    },
+    {
+      "report": 149,
+      "headerAndFirstContact": [
+        {
+          "page": 13,
+          "size": 8,
+          "count": 1,
+          "id": 9,
+          "minimum": 0,
+          "maximum": 5,
+          "usage": 84,
+          "offset": 0,
+          "flags": 2,
+          "value": 1
+        },
+        {
+          "page": 13,
+          "size": 8,
+          "count": 1,
+          "id": 9,
+          "minimum": 0,
+          "maximum": 5,
+          "usage": 85,
+          "offset": 8,
+          "flags": 2,
+          "value": 5
+        },
+        {
+          "page": 13,
+          "size": 5,
+          "count": 1,
+          "id": 9,
+          "minimum": 0,
+          "maximum": 4,
+          "usage": 81,
+          "offset": 16,
+          "flags": 2,
+          "value": 1
+        },
+        {
+          "page": 65306,
+          "size": 1,
+          "count": 1,
+          "id": 9,
+          "minimum": 0,
+          "maximum": 4,
+          "usage": 57586,
+          "offset": 21,
+          "flags": 2,
+          "value": 0
+        },
+        {
+          "page": 13,
+          "size": 1,
+          "count": 2,
+          "id": 9,
+          "minimum": 0,
+          "maximum": 1,
+          "usage": 51,
+          "offset": 22,
+          "flags": 2,
+          "value": 0
+        },
+        {
+          "page": 13,
+          "size": 1,
+          "count": 2,
+          "id": 9,
+          "minimum": 0,
+          "maximum": 1,
+          "usage": 50,
+          "offset": 23,
+          "flags": 2,
+          "value": 0
+        },
+        {
+          "page": 1,
+          "size": 16,
+          "count": 2,
+          "id": 9,
+          "minimum": 0,
+          "maximum": 65535,
+          "usage": 48,
+          "offset": 24,
+          "flags": 2,
+          "value": 40941
+        },
+        {
+          "page": 1,
+          "size": 16,
+          "count": 2,
+          "id": 9,
+          "minimum": 0,
+          "maximum": 65535,
+          "usage": 49,
+          "offset": 40,
+          "flags": 2,
+          "value": 30922
+        }
+      ]
+    }
+  ],
+  "limit": "Descriptor fragment and local report captures only; no remote acceptance proof."
+}
