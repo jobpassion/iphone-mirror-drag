@@ -10,9 +10,11 @@ DOMAIN="gui/$(id -u)"
 
 case "${1:-status}" in
   start)
-    launchctl bootout "${DOMAIN}/${LABEL}" 2>/dev/null || true
-    launchctl bootstrap "${DOMAIN}" "${PLIST}"
-    launchctl kickstart -k "${DOMAIN}/${LABEL}"
+    if launchctl print "${DOMAIN}/${LABEL}" >/dev/null 2>&1; then
+      launchctl kickstart "${DOMAIN}/${LABEL}"
+    else
+      launchctl bootstrap "${DOMAIN}" "${PLIST}"
+    fi
     echo "Started ${LABEL}"
     ;;
   stop)
@@ -20,13 +22,15 @@ case "${1:-status}" in
     echo "Stopped ${LABEL}"
     ;;
   restart)
-    launchctl bootout "${DOMAIN}/${LABEL}" 2>/dev/null || true
-    launchctl bootstrap "${DOMAIN}" "${PLIST}"
-    launchctl kickstart -k "${DOMAIN}/${LABEL}"
+    if launchctl print "${DOMAIN}/${LABEL}" >/dev/null 2>&1; then
+      launchctl kickstart -k "${DOMAIN}/${LABEL}"
+    else
+      launchctl bootstrap "${DOMAIN}" "${PLIST}"
+    fi
     echo "Restarted ${LABEL}"
     ;;
   status)
-    launchctl print "${DOMAIN}/${LABEL}" 2>/dev/null | grep -E "state =|pid =|last exit code =" || echo "Not loaded"
+    launchctl print "${DOMAIN}/${LABEL}" 2>/dev/null | grep -E '^[[:blank:]](state =|pid =|last exit code =|last terminating signal =)' || echo "Not loaded"
     ;;
   logs)
     tail -n "${2:-40}" "${LOG}"

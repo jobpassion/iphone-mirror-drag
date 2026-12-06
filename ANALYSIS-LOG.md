@@ -1,5 +1,15 @@
 # 分析日志
 
+## 2026-12-07：修复自动启动服务附加被拒绝
+
+- LaunchAgent 仍运行，但反复出现 `unable to access process ... from the current user account`。旧 daemon PID 32282 自 11 月 29 日运行，复用 helper PID 32289；其执行文件位于 `~/.Trash/.frida/frida-43c7cd197ad8d69e4b84fafc24170225/frida-helper`，检查时路径已经不存在，lsof 仍显示进程映射该文件。taskgated 同时反复记录 UNIX error 2（文件不存在）。系统仍为 26B123、SIP disabled，未修改系统防护或原应用签名。
+- 通过 iTerm 专用会话重建后台后，同一个镜像 PID 35197 成功附加，收到 `touch-conversion-enabled` 和 `touch-service-encoding-completed`。结论：此次拒绝与已被清理的旧 Frida helper 有关，并非需要新增系统权限。Frida 17.1.5 本身使用废纸篓目录保存 helper；新 helper 仍会使用该目录，未升级共享 Frida 环境。
+- `touch-daemon.py` 增加连续 3 次 PermissionDeniedError 后等待 15 秒、以 75 退出，由既有 KeepAlive 自动重建 host/helper，避免永久复用失效 helper；启动日志增加时间。隔离的错误注入验证确认三次拒绝后等待序列为 3/3/15 秒、退出码为 75；未删除运行中的新 helper 来制造故障。
+- `touch-agent.sh` 修复 bootout 尚未完成就 bootstrap 导致 `Operation already in progress` 的竞态：已加载服务使用 kickstart，restart 使用 kickstart -k；未加载才 bootstrap。status 仅显示顶层状态，避免混入 coalition 的 active。Shell 与 Python 语法检查通过。
+- 部署新后台期间，已附加的镜像在脱离/重新附加时于 05:52:17 以信号 10（SIGBUS）退出，与此前记录的 Frida 脱离风险一致；不能承诺在已附加时重启 host 不影响镜像。经 iTerm 调用 open 恢复镜像，后台自动等待进程成熟并附加 PID 38067，触摸服务 `0x2bd8` 编码完成。未反复重启镜像。
+- 用户复测确认触摸拖动“已恢复”。最终后台 PID 37782，镜像 PID 38067。日志：`~/Library/Logs/iphone-mirroring-touch.log`。未修改本来已有工作区改动的 `observe-input.js`。
+- 上游依据：Frida 17.9.4 发布说明明确说明 Darwin helper 临时文件曾放在 `~/.Trash`，后改为 Caches：https://frida.re/news/2026/05/02/frida-17-9-4-released/ 。本轮保留已验证的 17.1.5。
+
 ## 2026-11-29：定位远端不重建根因、打通直接触摸拖动并优化热路径性能
 
 - 核对转换后事件与 Report 09：单指 `down -> move -> up` 生命周期与 58 字节 Report 09 载荷本身基本正确；纠正了此前对 `DigitizerFilter` 返回数组 `+24`（`+0x18`）的误判——该处实为 Swift `ContiguousArrayStorage.capacityAndFlags = 2`（容量 1），并非报告的设备 ID。

@@ -16,6 +16,8 @@ SCRIPT_PATH = ROOT / 'observe-input.js'
 EXPECTED_BUILD = '26B123'
 EXPECTED_UUID = '11DDBF8A-B334-3B6A-ADD3-CE786B6FA4A9'
 MIN_PROCESS_AGE_SECONDS = 8
+MAX_PERMISSION_FAILURES = 3
+HELPER_RECOVERY_DELAY_SECONDS = 15
 
 stop_event = threading.Event()
 
@@ -108,7 +110,8 @@ def attach_and_run(pid):
 
 def main():
     verify_environment()
-    print('[daemon] started; waiting for iPhone Mirroring', flush=True)
+    print(f'[daemon] started at {time.strftime("%Y-%m-%d %H:%M:%S %z")}; waiting for iPhone Mirroring', flush=True)
+    permission_failures = 0
     while not stop_event.is_set():
         found = find_mirror_process()
         if found is None:
@@ -122,7 +125,23 @@ def main():
             continue
         try:
             attach_and_run(pid)
+            permission_failures = 0
+        except frida.PermissionDeniedError as exc:
+            permission_failures += 1
+            print(f'[daemon] attach permission error pid={pid} '
+                  f'({permission_failures}/{MAX_PERMISSION_FAILURES}): {exc}', flush=True)
+            if permission_failures >= MAX_PERMISSION_FAILURES:
+                # Frida 17.1.5 keeps its helper under ~/.Trash/.frida. Emptying
+                # Trash removes the executable while the helper stays alive;
+                # taskgated then cannot validate it. A fresh host recreates it.
+                print('[daemon] restarting host to recreate the Frida helper '
+                      f'in {HELPER_RECOVERY_DELAY_SECONDS}s', flush=True)
+                if not stop_event.wait(HELPER_RECOVERY_DELAY_SECONDS):
+                    raise SystemExit(75)  # LaunchAgent KeepAlive creates a fresh host.
+            else:
+                stop_event.wait(3.0)
         except Exception as exc:
+            permission_failures = 0
             print(f'[daemon] attach error pid={pid}: {exc}', flush=True)
             stop_event.wait(3.0)
     print('[daemon] exited cleanly', flush=True)
