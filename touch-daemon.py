@@ -15,7 +15,7 @@ FRAMEWORK = '/System/Applications/iPhone Mirroring.app/Contents/Frameworks/Scree
 SCRIPT_PATH = ROOT / 'observe-input.js'
 EXPECTED_BUILD = '26B123'
 EXPECTED_UUID = '11DDBF8A-B334-3B6A-ADD3-CE786B6FA4A9'
-MIN_PROCESS_AGE_SECONDS = 8
+MIN_PROCESS_AGE_SECONDS = 1
 MAX_PERMISSION_FAILURES = 3
 HELPER_RECOVERY_DELAY_SECONDS = 15
 
@@ -115,7 +115,7 @@ def main():
     while not stop_event.is_set():
         found = find_mirror_process()
         if found is None:
-            stop_event.wait(2.0)
+            stop_event.wait(0.5)
             continue
         pid, age = found
         if age < MIN_PROCESS_AGE_SECONDS:

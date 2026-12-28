@@ -353,7 +353,7 @@ void nw_path_update_guard(void *handler, void *path) {
     });
 
     const origTrampoline = Interceptor.replaceFast(target, nwPathGuardModule.nw_path_update_guard);
-    nwPathGuardState.add(8).writePointer(origTrampoline);
+    nwPathGuardState.add(8).writePointer(origTrampoline.strip());
 
     let lastReportedDropped = 0;
     nwPathGuardTimer = setInterval(() => {
