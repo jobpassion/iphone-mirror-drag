@@ -227,13 +227,9 @@ if (hid) {
     });
 }
 
-// Native ARM64 CModule circuit breaker for macOS 27.2 (26B123) Network.framework
+// PAC-safe (arm64e) circuit breaker for macOS 27.2 (26B123) Network.framework
 // <-> rapportd RPNWNetworkAgent infinite path-update loop that bloats memory.
-// Keep references at module scope so GC never collects the JIT page or state buffer.
-let nwPathGuardState = null;
-let nwPathGuardModule = null;
-let nwPathGuardTimer = null;
-
+// Uses Interceptor.attach (no CModule / replaceFast) so arm64e PAC stays intact.
 (function installNetworkPathGuard() {
     const nw = Process.findModuleByName('Network');
     if (!nw) return;
@@ -247,125 +243,69 @@ let nwPathGuardTimer = null;
     }
     if (target.isNull()) target = nw.base.add(0x5980a8);
 
-    const clockFn = Module.findGlobalExportByName('clock_gettime_nsec_np');
-    const lockFn = Module.findGlobalExportByName('os_unfair_lock_lock');
-    const unlockFn = Module.findGlobalExportByName('os_unfair_lock_unlock');
-    if (!clockFn || !lockFn || !unlockFn) return;
+    const WINDOW_MS = 1000;
+    const COOLDOWN_MS = 3000;
+    const MAX_PER_WINDOW = 8;
+    const states = new Map();
+    let totalDropped = 0;
+    let totalTrips = 0;
+    let lastReportTime = 0;
 
-    nwPathGuardState = Memory.alloc(4096);
-    nwPathGuardModule = new CModule(`
-typedef unsigned long long uint64_t;
-typedef unsigned int uint32_t;
-typedef void (*orig_fn_t)(void *, void *);
+    Interceptor.attach(target, {
+        onEnter(args) {
+            const handler = args[0];
+            const path = args[1];
+            if (handler.isNull() || path.isNull()) return;
 
-extern uint64_t clock_gettime_nsec_np(int clock_id);
-extern void os_unfair_lock_lock(uint32_t *lock);
-extern void os_unfair_lock_unlock(uint32_t *lock);
+            const key = handler.toString();
+            const now = Date.now();
+            let st = states.get(key);
 
-#define CLOCK_UPTIME_RAW_ID 8
-#define NUM_SLOTS 64
-#define WINDOW_NS 1000000000ULL
-#define COOLDOWN_NS 5000000000ULL
-#define MAX_PER_WINDOW 8U
-
-typedef struct {
-    void *handler;
-    uint64_t window_start;
-    uint64_t cooldown_until;
-    uint32_t count;
-    uint32_t _pad;
-} Slot;
-
-typedef struct {
-    uint32_t lock;
-    uint32_t _pad;
-    orig_fn_t orig;
-    uint64_t total_dropped;
-    uint64_t total_trips;
-    Slot slots[NUM_SLOTS];
-} GuardState;
-
-extern GuardState g_state[1];
-
-void nw_path_update_guard(void *handler, void *path) {
-    GuardState *st = &g_state[0];
-    uint64_t now = clock_gettime_nsec_np(CLOCK_UPTIME_RAW_ID);
-    int drop = 0;
-
-    os_unfair_lock_lock(&st->lock);
-    int idx = -1;
-    int empty = -1;
-    int oldest = 0;
-    uint64_t oldest_ts = ~0ULL;
-
-    for (int i = 0; i < NUM_SLOTS; i++) {
-        if (st->slots[i].handler == handler) {
-            idx = i;
-            break;
-        }
-        if (st->slots[i].handler == (void *)0 && empty < 0) {
-            empty = i;
-        } else if (st->slots[i].window_start < oldest_ts) {
-            oldest_ts = st->slots[i].window_start;
-            oldest = i;
-        }
-    }
-
-    if (idx < 0) {
-        idx = (empty >= 0) ? empty : oldest;
-        st->slots[idx].handler = handler;
-        st->slots[idx].window_start = now;
-        st->slots[idx].cooldown_until = 0;
-        st->slots[idx].count = 1;
-    } else {
-        Slot *s = &st->slots[idx];
-        if (now < s->cooldown_until) {
-            drop = 1;
-            st->total_dropped++;
-        } else if (now - s->window_start > WINDOW_NS) {
-            s->window_start = now;
-            s->cooldown_until = 0;
-            s->count = 1;
-        } else {
-            s->count++;
-            if (s->count > MAX_PER_WINDOW) {
-                s->cooldown_until = now + COOLDOWN_NS;
-                drop = 1;
-                st->total_dropped++;
-                st->total_trips++;
+            if (!st) {
+                if (states.size >= 64) states.clear();
+                states.set(key, { windowStart: now, cooldownUntil: 0, count: 1, lastPath: path });
+                return;
             }
+
+            if (now < st.cooldownUntil) {
+                // Substituting the handler's already-retained current path causes
+                // nw_endpoint_handler_received_path_update to see old_path == new_path
+                // and skip nw_endpoint_handler_path_change cleanly without PAC/lock issues.
+                args[1] = st.lastPath;
+                totalDropped++;
+                if (now - lastReportTime >= 10000) {
+                    lastReportTime = now;
+                    send({ kind: 'nw-path-guard-tripped', dropped: totalDropped, trips: totalTrips });
+                }
+                return;
+            }
+
+            if (now - st.windowStart > WINDOW_MS) {
+                st.windowStart = now;
+                st.cooldownUntil = 0;
+                st.count = 1;
+                st.lastPath = path;
+                return;
+            }
+
+            st.count++;
+            if (st.count > MAX_PER_WINDOW) {
+                st.cooldownUntil = now + COOLDOWN_MS;
+                args[1] = st.lastPath;
+                totalDropped++;
+                totalTrips++;
+                if (now - lastReportTime >= 10000) {
+                    lastReportTime = now;
+                    send({ kind: 'nw-path-guard-tripped', dropped: totalDropped, trips: totalTrips });
+                }
+                return;
+            }
+
+            st.lastPath = path;
         }
-    }
-    os_unfair_lock_unlock(&st->lock);
-
-    if (drop) return;
-
-    orig_fn_t fn = st->orig;
-    if (fn != (orig_fn_t)0) {
-        fn(handler, path);
-    }
-}
-`, {
-        clock_gettime_nsec_np: clockFn,
-        os_unfair_lock_lock: lockFn,
-        os_unfair_lock_unlock: unlockFn,
-        g_state: nwPathGuardState
     });
 
-    const origTrampoline = Interceptor.replaceFast(target, nwPathGuardModule.nw_path_update_guard);
-    nwPathGuardState.add(8).writePointer(origTrampoline.strip());
-
-    let lastReportedDropped = 0;
-    nwPathGuardTimer = setInterval(() => {
-        const dropped = nwPathGuardState.add(16).readU64().toNumber();
-        if (dropped > lastReportedDropped) {
-            const trips = nwPathGuardState.add(24).readU64().toNumber();
-            lastReportedDropped = dropped;
-            send({ kind: 'nw-path-guard-tripped', dropped, trips });
-        }
-    }, 10000);
-
-    send({ kind: 'nw-path-guard-enabled', target: target.toString() });
+    send({ kind: 'nw-path-guard-enabled', target: target.toString(), mode: 'attach-pac-safe' });
 })();
 
 conversionReady = true;
